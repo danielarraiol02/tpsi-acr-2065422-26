@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>repl.it</title>
+  <link href="../style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <div class="menu" id="mainMenu">
+    <ul>
+      <li><a href="index.html" class="menu-item">GET </a></li>
+      <li><a href="set.html" class="menu-item">SET </a></li>
+      <li><a href="create.html" class="menu-item">Create / remove </a></li>
+      <li><a href="classes.html" class="menu-item">Style classes </a></li>
+      <li><a href="events.html" class="menu-item">Events </a></li>
+      <li><a href="exercises.html" class="menu-item">Exercises </a></li>
+      <li><a href="#" class="menu-item">DOM </a></li>
+    </ul>
+  </div>
+
+  <h2 id="header">DOM Exercises </h2>
+
+  <div class="spaced">
+    <input type="text" id="name" />
+    <button id="btn1">Show .value in console!</button>
+  </div>
+
+  <div id="nameList" class="spaced">
+    <input type="text" id="name2" />
+    <button id="btn2">Add to Names list</button>
+    <h2 id="namesHeader">Names:</h2>
+    <ul>
+      <li>Gonçalo</li>
+    </ul>
+  </div>
+
+  <span id="result">Result: </span>
+
+  <script>
+
+    //1
+    let names = document.getElementById('namesHeader');
+    names.style.color = 'blue';
+
+    //2
+    let menu = document.getElementById('mainMenu');
+    menu.className = 'menu-clear';
+
+    //3
+    let p = document.createElement('p');
+    p.textContent = "Added paragraph text";
+    document.body.appendChild(p);
+
+    //4
+    let result = document.getElementById('result');
+    let anchors = document.querySelectorAll("a");
+    anchors.forEach(a => {
+      result.appendChild(a.cloneNode(true));
+    })
+
+    //5
+    let btn1 = document.getElementById('btn1');
+    let input1 = document.getElementById('name');
+
+    btn1.addEventListener("click", () => {
+      console.log(input1.value);
+    });
+
+    //6
+    let btn2 = document.getElementById('btn2');
+    let input2 = document.getElementById('name2');
+    let listaNomes = document.querySelector('#nameList ul');
+
+    btn2.addEventListener('click', () => {
+      let name = input2.value;
+      if (name !== "") {
+        let li = document.createElement('li');
+        li.textContent = name;
+        listaNomes.appendChild(li);
+        nameInput.value = "";
+      } else {
+        alert("Mete nome");
+      }
+    });
+
+
+
+
+  </script>
+
+</body>
+
+</html>
