@@ -56,10 +56,10 @@
 
     //4
     let result = document.getElementById('result');
-    let anchors = document.querySelectorAll("a");
+    let anchors = document.querySelectorAll("#mainMenu a");
     anchors.forEach(a => {
-      result.appendChild(a.cloneNode(true));
-    })
+      result.appendChild(a);
+    });
 
     //5
     let btn1 = document.getElementById('btn1');
